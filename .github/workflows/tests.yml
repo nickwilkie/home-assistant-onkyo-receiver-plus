@@ -5,6 +5,8 @@ on:
     tags: ["v*"]
   pull_request:
   workflow_dispatch:
+  release:
+    types: [published]
 
 permissions:
   contents: read
@@ -68,3 +70,26 @@ jobs:
             dist/onkyo_receiver_plus.zip dist/SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" --verify-tag --draft --generate-notes \
             --title "Onkyo Receiver Plus $TAG"
+
+  attach-release-assets:
+    # Fork addition: a release published in the GitHub UI gets the built ZIPs,
+    # so the Marketplace can install it.
+    if: github.event_name == 'release'
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: onkyo-receiver-plus-ha
+          path: dist/
+      - name: Verify packages and attach them to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          (cd dist && sha256sum --check SHA256SUMS.txt)
+          gh release upload "$TAG" dist/onkyo_receiver_plus-ha.zip \
+            dist/onkyo_receiver_plus.zip dist/SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --clobber
