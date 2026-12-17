@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.6.2post1 (nickwilkie fork)
 
 - Offer the extra controls on every eISCP receiver, not only the TX-NR6050. On other models each control is added once the receiver reports a value for it, and the integration remembers which controls the receiver has, so their entities stay in place while it is in standby. The TX-NR6050 still gets all of its controls up front.
 - Add a temporary center level control (−12 to +12 dB in 0.5 dB steps) for receivers that report it.

@@ -2,6 +2,8 @@
 
 # Onkyo Receiver Plus
 
+> **Fork note:** this is nickwilkie's fork of [Benni1123/home-assistant-onkyo-receiver-plus](https://github.com/Benni1123/home-assistant-onkyo-receiver-plus). It offers the extra controls on any eISCP receiver by detecting which ones the receiver supports, and adds a temporary center level. Releases are tagged `vX.Y.ZpostN` on top of the upstream version.
+
 [Deutsch](README.de.md) · [Releases](https://github.com/Benni1123/home-assistant-onkyo-receiver-plus/releases) · [Builds](https://github.com/Benni1123/home-assistant-onkyo-receiver-plus/actions) · [Issues](https://github.com/Benni1123/home-assistant-onkyo-receiver-plus/issues)
 
 **Local control and diagnostics for Onkyo AV receivers in Home Assistant.** Onkyo Receiver Plus builds on Home Assistant’s built-in Onkyo integration and adds receiver-specific controls and sensors. It connects directly over eISCP on your local network. No cloud account or receiver Web Setup login is required.
